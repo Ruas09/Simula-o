@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Impacto de Asteroide</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="loading-overlay">
+        <div class="loading-content">
+            <h2 id="loading-text">Carregando Simulador...</h2>
+            <div class="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="asteroid-menu">
+        <h1>Selecione um Asteroide</h1>
+        <p>Lista de objetos próximos da Terra nos próximos 7 dias (Fonte: NASA NeoWs API)</p>
+        <ul id="asteroid-list">
+            </ul>
+    </div>
+
+    <div id="ui-container">
+        <div id="telemetry-panel">
+            <h3>Dados do Impacto</h3>
+            <p id="impact-location"><strong>Local:</strong> --</p>
+            <p id="impact-velocity"><strong>Velocidade:</strong> --</p>
+            <p id="impact-energy"><strong>Energia Cinética:</strong> --</p>
+        </div>
+        <div id="timeline-container">
+            <button id="play-pause-btn">Play</button>
+            <input type="range" id="timeline-slider" min="0" max="1" value="0" step="0.001">
+            <div class="speed-control">
+              <label for="speed-select">Velocidade:</label>
+              <select id="speed-select">
+                <option value="1">1x</option>
+                <option value="10000">10,000x</option>
+                <option value="100000" selected>100,000x</option>
+                <option value="1000000">1,000,000x</option>
+              </select>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="webgl-canvas"></canvas>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
